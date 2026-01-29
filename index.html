@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi Facebook Pixel Test</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+          sans-serif;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        background: #f5f5f5;
+      }
+
+      h1 {
+        color: #1877f2;
+        text-align: center;
+      }
+
+      h2 {
+        color: #333;
+        border-bottom: 2px solid #1877f2;
+        padding-bottom: 10px;
+      }
+
+      .pixel-info {
+        background: #fff;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .pixel-info h3 {
+        margin-top: 0;
+        color: #1877f2;
+      }
+
+      .pixel-id {
+        font-family: monospace;
+        background: #e7f3ff;
+        padding: 5px 10px;
+        border-radius: 4px;
+        display: inline-block;
+      }
+
+      .buttons-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 20px 0;
+      }
+
+      button {
+        padding: 12px 24px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-viewcontent {
+        background: #1877f2;
+        color: white;
+      }
+
+      .btn-initiate-checkout {
+        background: #42b72a;
+        color: white;
+      }
+
+      .btn-purchase {
+        background: #f02849;
+        color: white;
+      }
+
+      .btn-addtocart {
+        background: #ff7b00;
+        color: white;
+      }
+
+      .btn-lead {
+        background: #9c27b0;
+        color: white;
+      }
+
+      .scripts-container {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 30px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .script-block {
+        background: #1e1e1e;
+        color: #d4d4d4;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 10px 0;
+        overflow-x: auto;
+        font-family: "Consolas", "Monaco", monospace;
+        font-size: 13px;
+        line-height: 1.5;
+        border: 3px solid transparent;
+        transition: border-color 0.3s ease;
+      }
+
+      .script-block.highlight {
+        border-color: #42b72a;
+        box-shadow: 0 0 15px rgba(66, 183, 42, 0.5);
+      }
+
+      .script-block pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+      }
+
+      .script-label {
+        background: #1877f2;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 4px 4px 0 0;
+        font-weight: 600;
+        display: inline-block;
+        margin-bottom: -3px;
+      }
+
+      .event-log {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        max-height: 300px;
+        overflow-y: auto;
+      }
+
+      .event-log-item {
+        padding: 8px 12px;
+        margin: 5px 0;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 13px;
+      }
+
+      .event-log-item.pixel-1 {
+        background: #e7f3ff;
+        border-left: 4px solid #1877f2;
+      }
+
+      .event-log-item.pixel-2 {
+        background: #fff3e0;
+        border-left: 4px solid #ff7b00;
+      }
+
+      .status {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .status.loaded {
+        background: #42b72a;
+        color: white;
+      }
+
+      .clear-log-btn {
+        background: #666;
+        color: white;
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+
+      .keyword {
+        color: #569cd6;
+      }
+
+      .string {
+        color: #ce9178;
+      }
+
+      .function {
+        color: #dcdcaa;
+      }
+
+      .comment {
+        color: #6a9955;
+      }
+
+      .number {
+        color: #b5cea8;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Multi Facebook Pixel Test Page</h1>
+
+    <div class="pixel-info">
+      <h3>Active Pixels</h3>
+      <p>
+        <strong>Pixel 1:</strong> <span class="pixel-id">1151141345981957</span>
+        <span class="status loaded" id="status-pixel1">Loaded</span>
+      </p>
+      <p>
+        <strong>Pixel 2:</strong> <span class="pixel-id">843585221799234</span>
+        <span class="status loaded" id="status-pixel2">Loaded</span>
+      </p>
+      <p>
+        <em
+          >PageView and ViewContent events are triggered automatically on page
+          load.</em
+        >
+      </p>
+    </div>
+
+    <h2>Trigger Events</h2>
+    <div class="buttons-container">
+      <button class="btn-viewcontent" onclick="triggerViewContent()">
+        Trigger ViewContent
+      </button>
+      <button class="btn-initiate-checkout" onclick="triggerInitiateCheckout()">
+        Trigger InitiateCheckout
+      </button>
+      <button class="btn-purchase" onclick="triggerPurchase()">
+        Trigger Purchase
+      </button>
+      <button class="btn-addtocart" onclick="triggerAddToCart()">
+        Trigger AddToCart
+      </button>
+      <button class="btn-lead" onclick="triggerLead()">Trigger Lead</button>
+    </div>
+
+    <h2>Event Log</h2>
+    <div class="event-log" id="eventLog">
+      <button class="clear-log-btn" onclick="clearLog()">Clear Log</button>
+    </div>
+
+    <h2>Debug: Scripts Used</h2>
+    <div class="scripts-container">
+      <!-- Script 1: Facebook Pixel Base Code -->
+      <span class="script-label"
+        >1. Facebook Pixel Base Code (fbevents.js loader)</span
+      >
+      <div class="script-block" id="script-base">
+        <pre><span class="comment">// Facebook Pixel Base Code - Initializes the fbq function</span>
+<span class="keyword">!function</span>(f,b,e,v,n,t,s) {
+    <span class="keyword">if</span>(f.fbq) <span class="keyword">return</span>;
+    n = f.fbq = <span class="keyword">function</span>() {
+        n.callMethod ? n.callMethod.apply(n,arguments) : n.queue.push(arguments)
+    };
+    <span class="keyword">if</span>(!f._fbq) f._fbq = n;
+    n.push = n;
+    n.loaded = <span class="keyword">!0</span>;
+    n.version = <span class="string">'2.0'</span>;
+    n.queue = [];
+    t = b.createElement(e);
+    t.async = <span class="keyword">!0</span>;
+    t.src = v;
+    s = b.getElementsByTagName(e)[<span class="number">0</span>];
+    s.parentNode.insertBefore(t,s)
+}(window, document, <span class="string">'script'</span>, <span class="string">'https://connect.facebook.net/en_US/fbevents.js'</span>);</pre>
+      </div>
+
+      <!-- Script 2: Pixel Initialization -->
+      <span class="script-label">2. Pixel Initialization</span>
+      <div class="script-block" id="script-init">
+        <pre><span class="comment">// Initialize both Facebook Pixels</span>
+<span class="function">fbq</span>(<span class="string">'init'</span>, <span class="string">'1151141345981957'</span>); <span class="comment">// Pixel 1</span>
+<span class="function">fbq</span>(<span class="string">'init'</span>, <span class="string">'843585221799234'</span>);  <span class="comment">// Pixel 2</span></pre>
+      </div>
+
+      <!-- Script 3: PageView Event -->
+      <span class="script-label">3. PageView Event (Auto-triggered)</span>
+      <div class="script-block" id="script-pageview">
+        <pre><span class="comment">// Track PageView for all initialized pixels</span>
+<span class="function">fbq</span>(<span class="string">'track'</span>, <span class="string">'PageView'</span>);</pre>
+      </div>
+
+      <!-- Script 4: ViewContent Event -->
+      <span class="script-label">4. ViewContent Event</span>
+      <div class="script-block" id="script-viewcontent">
+        <pre><span class="comment">// Track ViewContent with product details</span>
+<span class="function">fbq</span>(<span class="string">'track'</span>, <span class="string">'ViewContent'</span>, {
+    content_name: <span class="string">'Test Product'</span>,
+    content_category: <span class="string">'Test Category'</span>,
+    content_ids: [<span class="string">'12345'</span>],
+    content_type: <span class="string">'product'</span>,
+    value: <span class="number">99.99</span>,
+    currency: <span class="string">'USD'</span>
+});</pre>
+      </div>
+
+      <!-- Script 5: InitiateCheckout Event -->
+      <span class="script-label">5. InitiateCheckout Event</span>
+      <div class="script-block" id="script-initiatecheckout">
+        <pre><span class="comment">// Track InitiateCheckout with cart details</span>
+<span class="function">fbq</span>(<span class="string">'track'</span>, <span class="string">'InitiateCheckout'</span>, {
+    content_ids: [<span class="string">'12345'</span>, <span class="string">'67890'</span>],
+    content_type: <span class="string">'product'</span>,
+    num_items: <span class="number">2</span>,
+    value: <span class="number">199.98</span>,
+    currency: <span class="string">'USD'</span>
+});</pre>
+      </div>
+
+      <!-- Script 6: Purchase Event -->
+      <span class="script-label">6. Purchase Event</span>
+      <div class="script-block" id="script-purchase">
+        <pre><span class="comment">// Track Purchase with transaction details</span>
+<span class="function">fbq</span>(<span class="string">'track'</span>, <span class="string">'Purchase'</span>, {
+    content_ids: [<span class="string">'12345'</span>, <span class="string">'67890'</span>],
+    content_type: <span class="string">'product'</span>,
+    value: <span class="number">199.98</span>,
+    currency: <span class="string">'USD'</span>,
+    num_items: <span class="number">2</span>
+});</pre>
+      </div>
+
+      <!-- Script 7: AddToCart Event -->
+      <span class="script-label">7. AddToCart Event</span>
+      <div class="script-block" id="script-addtocart">
+        <pre><span class="comment">// Track AddToCart with product details</span>
+<span class="function">fbq</span>(<span class="string">'track'</span>, <span class="string">'AddToCart'</span>, {
+    content_ids: [<span class="string">'12345'</span>],
+    content_type: <span class="string">'product'</span>,
+    content_name: <span class="string">'Test Product'</span>,
+    value: <span class="number">99.99</span>,
+    currency: <span class="string">'USD'</span>
+});</pre>
+      </div>
+
+      <!-- Script 8: Lead Event -->
+      <span class="script-label">8. Lead Event</span>
+      <div class="script-block" id="script-lead">
+        <pre><span class="comment">// Track Lead generation</span>
+<span class="function">fbq</span>(<span class="string">'track'</span>, <span class="string">'Lead'</span>, {
+    content_name: <span class="string">'Newsletter Signup'</span>,
+    content_category: <span class="string">'Lead Form'</span>,
+    value: <span class="number">10.00</span>,
+    currency: <span class="string">'USD'</span>
+});</pre>
+      </div>
+    </div>
+
+    <!-- Actual Facebook Pixel Code -->
+    <script>
+      // Facebook Pixel Base Code
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+
+      // Initialize both pixels
+      fbq("init", "1151141345981957"); // Pixel 1
+      fbq("init", "843585221799234"); // Pixel 2
+
+      // Track PageView automatically
+      fbq("track", "PageView");
+    </script>
+
+    <!-- NoScript fallback for Pixel 1 -->
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display: none"
+        src="https://www.facebook.com/tr?id=1151141345981957&ev=PageView&noscript=1"
+      />
+    </noscript>
+
+    <!-- NoScript fallback for Pixel 2 -->
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display: none"
+        src="https://www.facebook.com/tr?id=843585221799234&ev=PageView&noscript=1"
+      />
+    </noscript>
+
+    <script>
+      // Utility function to highlight a script block
+      function highlightScript(scriptId) {
+        const scriptBlock = document.getElementById(scriptId);
+        if (scriptBlock) {
+          scriptBlock.classList.add("highlight");
+          setTimeout(() => {
+            scriptBlock.classList.remove("highlight");
+          }, 1500);
+        }
+      }
+
+      // Log event to the event log
+      function logEvent(eventName, data) {
+        const log = document.getElementById("eventLog");
+        const timestamp = new Date().toLocaleTimeString();
+
+        // Log for Pixel 1
+        const item1 = document.createElement("div");
+        item1.className = "event-log-item pixel-1";
+        item1.innerHTML = `<strong>[${timestamp}]</strong> Pixel 1151141345981957: <strong>${eventName}</strong> ${data ? "- " + JSON.stringify(data) : ""}`;
+        log.appendChild(item1);
+
+        // Log for Pixel 2
+        const item2 = document.createElement("div");
+        item2.className = "event-log-item pixel-2";
+        item2.innerHTML = `<strong>[${timestamp}]</strong> Pixel 843585221799234: <strong>${eventName}</strong> ${data ? "- " + JSON.stringify(data) : ""}`;
+        log.appendChild(item2);
+
+        // Auto-scroll to bottom
+        log.scrollTop = log.scrollHeight;
+      }
+
+      // Clear the event log
+      function clearLog() {
+        const log = document.getElementById("eventLog");
+        log.innerHTML =
+          '<button class="clear-log-btn" onclick="clearLog()">Clear Log</button>';
+      }
+
+      // Event trigger functions
+      function triggerViewContent() {
+        highlightScript("script-viewcontent");
+        fbq("track", "ViewContent", {
+          content_name: "Test Product",
+          content_category: "Test Category",
+          content_ids: ["12345"],
+          content_type: "product",
+          value: 99.99,
+          currency: "USD",
+        });
+        logEvent("ViewContent", {
+          content_name: "Test Product",
+          value: 99.99,
+          currency: "USD",
+        });
+      }
+
+      function triggerInitiateCheckout() {
+        highlightScript("script-initiatecheckout");
+        fbq("track", "InitiateCheckout", {
+          content_ids: ["12345", "67890"],
+          content_type: "product",
+          num_items: 2,
+          value: 199.98,
+          currency: "USD",
+        });
+        logEvent("InitiateCheckout", {
+          num_items: 2,
+          value: 199.98,
+          currency: "USD",
+        });
+      }
+
+      function triggerPurchase() {
+        highlightScript("script-purchase");
+        fbq("track", "Purchase", {
+          content_ids: ["12345", "67890"],
+          content_type: "product",
+          value: 199.98,
+          currency: "USD",
+          num_items: 2,
+        });
+        logEvent("Purchase", { num_items: 2, value: 199.98, currency: "USD" });
+      }
+
+      function triggerAddToCart() {
+        highlightScript("script-addtocart");
+        fbq("track", "AddToCart", {
+          content_ids: ["12345"],
+          content_type: "product",
+          content_name: "Test Product",
+          value: 99.99,
+          currency: "USD",
+        });
+        logEvent("AddToCart", {
+          content_name: "Test Product",
+          value: 99.99,
+          currency: "USD",
+        });
+      }
+
+      function triggerLead() {
+        highlightScript("script-lead");
+        fbq("track", "Lead", {
+          content_name: "Newsletter Signup",
+          content_category: "Lead Form",
+          value: 10.0,
+          currency: "USD",
+        });
+        logEvent("Lead", {
+          content_name: "Newsletter Signup",
+          value: 10.0,
+          currency: "USD",
+        });
+      }
+
+      // Auto-trigger ViewContent on page load and highlight relevant scripts
+      window.addEventListener("load", function () {
+        // Highlight base code first
+        highlightScript("script-base");
+
+        setTimeout(() => {
+          highlightScript("script-init");
+        }, 500);
+
+        setTimeout(() => {
+          highlightScript("script-pageview");
+          logEvent("PageView", null);
+        }, 1000);
+
+        setTimeout(() => {
+          highlightScript("script-viewcontent");
+          fbq("track", "ViewContent", {
+            content_name: "Test Product",
+            content_category: "Test Category",
+            content_ids: ["12345"],
+            content_type: "product",
+            value: 99.99,
+            currency: "USD",
+          });
+          logEvent("ViewContent", {
+            content_name: "Test Product",
+            value: 99.99,
+            currency: "USD",
+          });
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>
