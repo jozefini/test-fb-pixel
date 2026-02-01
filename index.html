@@ -88,6 +88,11 @@
         color: white;
       }
 
+      .btn-purchase-zero {
+        background: #8b0000;
+        color: white;
+      }
+
       .btn-addtocart {
         background: #ff7b00;
         color: white;
@@ -242,6 +247,9 @@
       <button class="btn-purchase" onclick="triggerPurchase()">
         Trigger Purchase
       </button>
+      <button class="btn-purchase-zero" onclick="triggerPurchaseZero()">
+        Trigger Purchase (Value 0)
+      </button>
       <button class="btn-addtocart" onclick="triggerAddToCart()">
         Trigger AddToCart
       </button>
@@ -331,6 +339,19 @@
     value: <span class="number">199.98</span>,
     currency: <span class="string">'USD'</span>,
     num_items: <span class="number">2</span>
+});</pre>
+      </div>
+
+      <!-- Script 6b: Purchase Event (Value 0) -->
+      <span class="script-label">6b. Purchase Event (Value 0) - TEST</span>
+      <div class="script-block" id="script-purchase-zero">
+        <pre><span class="comment">// Track Purchase with ZERO value - testing if FB accepts it</span>
+<span class="function">fbq</span>(<span class="string">'track'</span>, <span class="string">'Purchase'</span>, {
+    content_ids: [<span class="string">'12345'</span>],
+    content_type: <span class="string">'product'</span>,
+    value: <span class="number">0</span>,
+    currency: <span class="string">'USD'</span>,
+    num_items: <span class="number">1</span>
 });</pre>
       </div>
 
@@ -499,6 +520,18 @@
           num_items: 2,
         });
         logEvent("Purchase", { num_items: 2, value: 199.98, currency: "USD" });
+      }
+
+      function triggerPurchaseZero() {
+        highlightScript("script-purchase-zero");
+        fbq("track", "Purchase", {
+          content_ids: ["12345"],
+          content_type: "product",
+          value: 0,
+          currency: "USD",
+          num_items: 1,
+        });
+        logEvent("Purchase (Value 0)", { num_items: 1, value: 0, currency: "USD" });
       }
 
       function triggerAddToCart() {
